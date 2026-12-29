@@ -24,6 +24,8 @@ npm run dev
 
 Vite opens `portfolio.html`. The main page is in `main.tsx`, the demos are in `Projects.tsx`, and the shapes are in `NumberArt.tsx`. I drew the small project illustrations with CSS and SVG.
 
+The six photos in `CameraRoll.tsx` load from the original `IMG_*` files next to `index.html`. Keep those files together when copying the site.
+
 Run `npm run build` after editing. It checks the TypeScript and bundles the site and full report into a single `index.html`. Commit that file with the source. GitHub Pages serves the root of the main branch.
 
 ## Data and credits

@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { ArrowUp, ArrowUpRight, Mail, Github, Copy, Check } from 'lucide-react'
 import { NumberArt } from './NumberArt'
 import { Card, Project, work } from './Projects'
+import { CameraRoll } from './CameraRoll'
 import './style.css'
 
 const mail = 'thanhngnho@gmail.com'
@@ -56,6 +57,14 @@ function App() {
   const [item, show] = useState(activeProject)
   const [copied, copy] = useState('')
   useEffect(() => {
+    // Section links can arrive before React has mounted their targets.
+    const section = document.getElementById(location.hash.slice(1))
+    if (section?.matches('section, footer')) {
+      document.fonts.ready.then(() => {
+        if (location.hash === '#' + section.id && window.scrollY === 0)
+          section.scrollIntoView({ behavior: 'instant' })
+      })
+    }
     function readLocation() {
       show(activeProject())
     }
@@ -172,9 +181,14 @@ function App() {
               after finals. That’s why my GitHub gets busy in December.
             </p>
             <p>
-              I like getting people together. Lately that’s meant ice skating in
-              Central Park and a pajama potluck with my Kappas. I’m also
-              learning poker and always looking for a good bánh mì in New York.
+              I love trying new food with my friends. If we’re both torn between
+              the same two dishes, let’s just get both and split them. I’m
+              always taking bánh mì recommendations, too.
+            </p>
+            <p>
+              I take way too many pictures of New York at dusk. My favorite view
+              is right on campus, though. I love sitting on the steps of Low
+              Library at night and looking over at Butler all lit up.
             </p>
           </div>
           <section id="campus" aria-labelledby="campus-title">
@@ -190,7 +204,13 @@ function App() {
               <li>Columbia Poker Club</li>
               <li>Undergraduate Society of Women Engineers</li>
             </ul>
+            <p className="campus-note">
+              I’m learning to play poker and love getting friends together. Two
+              favorites lately were ice skating in Central Park and a pajama
+              potluck with my Kappas.
+            </p>
           </section>
+          <CameraRoll />
         </section>
       </main>
       <footer className="wrap" id="contact">
