@@ -1,8 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowUpRight,
   ArrowRight,
-  Github,
   X,
   Check,
   Utensils,
@@ -15,6 +14,23 @@ import {
 } from 'lucide-react'
 import market from './series.json'
 import exhibit from './adobe-exhibit.png'
+import reportFile from './Adobe-valuation.pdf?inline'
+
+function ReportLink() {
+  const offline = location.protocol === 'file:'
+  const name = 'Adobe-valuation.pdf'
+  return (
+    <a
+      className="report"
+      href={offline ? reportFile : './' + name}
+      download={offline ? name : undefined}
+      target={offline ? undefined : '_blank'}
+      rel="noreferrer"
+    >
+      Report PDF {offline ? <Download size={14} /> : <ArrowUpRight size={15} />}
+    </a>
+  )
+}
 type Stock = keyof typeof market
 const tickers = Object.keys(market) as Stock[]
 const graph = (key: Stock, index: number) => {
@@ -79,10 +95,9 @@ function Quant() {
   return (
     <>
       <p>
-        I wanted to see how much it costs to sit out the bad weeks. My backtest
-        buys when the 4-week average is above the 12-week average and moves to
-        cash otherwise. It trades at the next weekly close and charges 0.1% per
-        trade.
+        My backtest buys when the 4-week average is above the 12-week average
+        and moves to cash otherwise. It trades at the next weekly close and
+        charges 0.1% per trade.
       </p>
       <div className="lab">
         <div className="seg">
@@ -148,9 +163,8 @@ function Adobe() {
   return (
     <>
       <p>
-        In my accounting and finance class, I built a five-year model for Adobe.
-        I spent a lot of time forecasting expenses. Then I noticed that one cell
-        at the end of my spreadsheet was doing a lot of the work.
+        I built a five-year model for my accounting and finance class. Try
+        changing the exit multiple to see how much it affects my estimate.
       </p>
       <div className="lab">
         <div className="label">Discounted cash flow · FY2027–31</div>
@@ -187,7 +201,7 @@ function Adobe() {
           <b>$37.29B</b>
         </div>
         <div className="line">
-          <span>Present value of terminal value</span>
+          <span>Discounted terminal value</span>
           <b>${(pv / 1000).toFixed(2)}B</b>
         </div>
         <div className="line">
@@ -211,9 +225,9 @@ function Adobe() {
         </details>
       </div>
       <p>
-        About 74% of my base enterprise value comes from what I assumed the
-        business would be worth after year five. That’s why I’d rather show you
-        the range than just the middle number.
+        In my base case, 73.6% of the enterprise value comes from the years
+        beyond my forecast. That’s why changing this one assumption moves the
+        result so much.
       </p>
       <details className="proof">
         <summary>View my original Excel exhibit</summary>
@@ -370,20 +384,20 @@ function Pantry() {
         ))}
       </div>
       <p>
-        The full app ranks 50 recipes by the fraction of ingredients you already
-        have. If two recipes tie, the shorter shopping list wins. You can filter
-        for microwave meals and skip cooking altogether, too.
+        If two recipes tie, the shorter shopping list wins. In the full app you
+        can also filter by what equipment you have.
       </p>
     </>
   )
 }
+
 export const work = [
   {
     name: 'SwipeWise',
-    group: 'Apps',
+    slug: 'swipewise',
     tags: 'React · TypeScript · Python',
     intro:
-      'Will my meal swipes last until finals? I ran 2,000 simulations to find out.',
+      'I ran 2,000 simulations to see if my meal swipes would last until finals.',
     url: 'https://swipewise-cu.netlify.app/',
     repo: 'swipewise',
     icon: CreditCard,
@@ -391,123 +405,114 @@ export const work = [
   },
   {
     name: 'QuantLab',
-    group: 'Analysis',
+    slug: 'quantlab',
     tags: 'Python · pandas · Streamlit',
-    intro:
-      'I tested a trading rule on five stocks. The first one gave me the wrong idea.',
+    intro: 'I tested a trading rule against buy-and-hold on five stocks.',
     url: 'https://quantlab-qcapngq8bng6mfgexxdzh3.streamlit.app/',
     repo: 'quantlab',
     icon: ChartNoAxesCombined,
     detail: Quant,
   },
   {
+    name: 'Adobe valuation',
+    slug: 'adobe',
+    tags: 'Excel · Financial modeling',
+    intro: 'How the exit multiple changed my valuation by $89 per share.',
+    icon: Sheet,
+    detail: Adobe,
+  },
+  {
     name: 'What Can I Cook?',
-    group: 'Apps',
+    slug: 'what-can-i-cook',
     tags: 'React · FastAPI · SQLite',
-    intro: 'A recipe finder for the highly specific contents of a dorm fridge.',
+    intro: 'Find recipes with what’s left in your dorm fridge.',
     url: 'https://what-can-i-cook-29rx.onrender.com/',
     repo: 'what-can-i-cook',
     icon: Utensils,
     detail: Pantry,
   },
-  {
-    name: 'Adobe valuation',
-    group: 'Analysis',
-    tags: 'Excel · Financial modeling',
-    intro:
-      'How much can one cell in a spreadsheet change a five-year valuation?',
-    icon: Sheet,
-    detail: Adobe,
-  },
 ]
-function Cover({ id }: { id: number }) {
-  if (id === 0)
-    return (
-      <span className="cover blue">
-        <span className="swcard backcard" />
-        <span className="swcard">
-          <span className="swhead">
-            <i>SwipeWise</i>
-            <span className="scan">)))</span>
-          </span>
-          <span className="waveprint" />
-          <span className="swbottom">
-            <span className="chip" />
-            <span>
-              MEAL PLAN
-              <br />
-              2026 — 27
-            </span>
-          </span>
-        </span>
-      </span>
-    )
-  if (id === 1)
-    return (
-      <span className="cover wine">
-        <span className="ticker">
-          <i>QuantLab</i>
-          <span>AAPL &nbsp; / &nbsp; 2018–19</span>
-        </span>
-        <Chart ticker="AAPL" cover />
-        <span className="ticks">
-          <span>JAN 18</span>
-          <span>JUL 18</span>
-          <span>JAN 19</span>
-          <span>JUL 19</span>
-          <span>DEC 19</span>
-        </span>
-      </span>
-    )
-  if (id === 2)
-    return (
-      <span className="cover yellow">
-        <span className="recipe">
-          <span className="rhead">KITCHEN NOTES &nbsp; / &nbsp; 03</span>
-          <b>
-            What can
-            <br />I <i>cook?</i>
-          </b>
-          <span className="rcheck">☑ bread &nbsp; ☑ cheese</span>
-        </span>
-        <span className="egg">
-          <span />
-        </span>
-      </span>
-    )
+
+function Links({ id }: { id: number }) {
+  const p = work[id]
   return (
-    <span className="cover mint">
-      <span className="paper">
-        <span className="reporthead">ADBE &nbsp; / &nbsp; DEC 2026</span>
-        <b>Adobe Inc.</b>
-        <span className="cell">
-          <span>Exit multiple</span>
-          <span>Value / share</span>
+    <div className="links">
+      {p.url ? (
+        <>
+          <a href={p.url} target="_blank" rel="noreferrer">
+            Live app <ArrowUpRight size={14} />
+          </a>
+          <a
+            href={'https://github.com/thanhngnho/' + p.repo}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Code <ArrowUpRight size={14} />
+          </a>
+        </>
+      ) : (
+        <ReportLink />
+      )}
+    </div>
+  )
+}
+function Illustration({ id }: { id: number }) {
+  const slug = work[id].slug
+  return (
+    <span aria-hidden="true" className={'mini ' + slug}>
+      {slug === 'swipewise' && (
+        <span className="swipe">
+          <i>SwipeWise</i>
+          <span className="chip" />
         </span>
-        {['318.00', '362.41', '406.81'].map((v, i) => (
-          <span className="cell" key={v}>
-            <span>{10 + i * 2}.0×</span>
-            <span>${v}</span>
-          </span>
-        ))}
-      </span>
+      )}
+      {slug === 'quantlab' && <Chart ticker="AAPL" cover />}
+      {slug === 'adobe' && (
+        <span className="paper">
+          <b>ADBE</b>
+          <i />
+          <i />
+          <i />
+        </span>
+      )}
+      {slug === 'what-can-i-cook' && (
+        <span className="egg">
+          <i />
+        </span>
+      )}
     </span>
   )
 }
 export function Card({ id, open }: { id: number; open: () => void }) {
   const item = work[id]
   return (
-    <button className="card" onClick={open} aria-label={'Explore ' + item.name}>
-      <span aria-hidden="true">
-        <Cover id={id} />
-      </span>
-      <span className="cardtitle">
-        {item.name}
-        <ArrowUpRight />
-      </span>
-      <span className="intro">{item.intro}</span>
-      <span className="tags">{item.tags}</span>
-    </button>
+    <div className="project">
+      <Illustration id={id} />
+      <div className="description">
+        <h3>
+          <button
+            className="projectTitle"
+            onClick={open}
+            aria-haspopup="dialog"
+            aria-label={'Explore ' + item.name}
+          >
+            {item.name}
+          </button>
+        </h3>
+        <p>{item.intro}</p>
+      </div>
+      <div className="rowActions">
+        <Links id={id} />
+        <button
+          className="demo"
+          onClick={open}
+          aria-haspopup="dialog"
+          aria-label={'Try ' + item.name + ' demo'}
+        >
+          Try it <ArrowRight size={15} />
+        </button>
+      </div>
+    </div>
   )
 }
 export function Project({
@@ -521,7 +526,7 @@ export function Project({
 }) {
   const p = work[id],
     ref = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
+  useLayoutEffect(() => {
     const d = ref.current!,
       prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -531,7 +536,7 @@ export function Project({
       d.close()
     }
   }, [])
-  useEffect(() => {
+  useLayoutEffect(() => {
     ref.current!.scrollTop = 0
     ref.current?.querySelector('button')?.focus({ preventScroll: true })
   }, [id])
@@ -547,28 +552,15 @@ export function Project({
       <article>
         <div className="dhead">
           <span className="label">
-            <p.icon size={17} /> Project 0{id + 1} / Fall 2026
+            <p.icon size={17} /> {p.tags}
           </span>
           <button className="close" onClick={close} aria-label="Close project">
             <X size={18} />
           </button>
         </div>
         <h2 id="title">{p.name}</h2>
-        <div className="tags">{p.tags}</div>
-        {p.url && (
-          <div className="links">
-            <a href={p.url} target="_blank" rel="noreferrer">
-              Live app <ArrowUpRight size={17} />
-            </a>
-            <a
-              target="_blank"
-              rel="noreferrer"
-              href={'https://github.com/thanhngnho/' + p.repo}
-            >
-              <Github size={16} /> Code
-            </a>
-          </div>
-        )}
+
+        <Links id={id} />
         <p.detail />
         <button className="next" onClick={next}>
           Next project <ArrowRight size={18} />

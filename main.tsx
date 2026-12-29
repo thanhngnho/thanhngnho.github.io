@@ -1,72 +1,43 @@
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import {
-  ArrowDown,
-  ArrowUp,
-  ArrowUpRight,
-  Check,
-  Copy,
-  Github,
-  Menu,
-  X,
-  Download,
-  MapPin,
-  Move,
-} from 'lucide-react'
+import { ArrowUp, ArrowUpRight, Mail, Github, Copy, Check } from 'lucide-react'
 import { NumberArt } from './NumberArt'
 import { Card, Project, work } from './Projects'
-import resume from './Thanh-Ho.pdf?inline'
 import './style.css'
 
-const mail = 'thanhngnho@gmail.com',
-  gh = 'https://github.com/thanhngnho'
-const chapters = [
-  [
-    '01',
-    'Syllabus week',
-    'I make a list of things I’d like to build. The list is always a little too optimistic.',
-  ],
-  [
-    '02',
-    'Between problem sets',
-    'I work on small pieces throughout the semester, trying out things I’ve just learned in class. Probability made its way into my meal plan this fall.',
-  ],
-  [
-    '03',
-    'After finals',
-    'Once my last exam is over, I go back through the rough edges, run tests, write the README and hit publish. That’s why my GitHub gets busy in December.',
-  ],
-]
+const mail = 'thanhngnho@gmail.com'
+const gh = 'https://github.com/thanhngnho'
 const roles = [
   [
     'Herbert Irving Comprehensive Cancer Center',
     'Research Assistant',
     'Sep 2025 – May 2026',
-    'I worked with experimental data in SQL and ran genotyping and gel electrophoresis experiments for research on cancer and stem cell signaling.',
+    'I used SQL to organize experimental data for a team studying cancer and stem cell signaling.',
   ],
   [
     'Broward County Public Schools',
     'Software Engineering Intern',
     'Jun – Aug 2024',
-    'I worked on login and session management for a bus tracking app used by over 400 students. I also tested the backend and documented it for the team.',
+    'I built login and session management for a school bus tracker used by over 400 students.',
   ],
   [
     'Kappa Phi Lambda',
     'Webmistress',
     'May 2026 – Present',
-    'I keep our chapter website up to date and maintain a members-only space for resources.',
+    'I maintain our chapter website and the private resource page for members.',
   ],
   [
     'Code2Change',
     'Co-founder & Python Instructor',
     'Jul 2025',
-    'I worked with three teammates to teach Python in English and Vietnamese to 20 students at the General Science Library in Ho Chi Minh City.',
+    'Three teammates and I taught Python in English and Vietnamese to 20 students in Ho Chi Minh City.',
   ],
 ]
+
 function Brand() {
   return (
     <a className="brand" href="#home" aria-label="Thanh Ho, home">
-      <svg viewBox="-24 -24 48 48" width="40" height="40" aria-hidden="true">
+      <svg viewBox="-24 -24 48 48" width="31" height="31" aria-hidden="true">
         {Array.from({ length: 12 }, (_, i) => (
           <ellipse
             key={i}
@@ -74,7 +45,7 @@ function Brand() {
             ry="21.6"
             transform={'rotate(' + 15 * i + ')'}
             stroke="currentColor"
-            strokeWidth="1.35"
+            strokeWidth="1.55"
             fill="none"
           />
         ))}
@@ -83,45 +54,42 @@ function Brand() {
     </a>
   )
 }
-const time = new Intl.DateTimeFormat('en-US', {
-  hour: 'numeric',
-  minute: '2-digit',
-  hour12: true,
-  timeZone: 'America/New_York',
-})
-function Clock() {
-  const [now, set] = useState(() => new Date())
-  useEffect(() => {
-    const id = setInterval(() => set(new Date()), 10000)
-    return () => clearInterval(id)
-  }, [])
-  return (
-    <div className="label location">
-      <span className="dot" /> New York, NY <span className="slash">/</span>{' '}
-      {time.format(now)}
-    </div>
-  )
-}
+
+// A link to a specific project works on first load and with the Back button.
+const activeProject = () =>
+  work.findIndex((p) => p.slug === location.hash.slice(1))
 function App() {
-  const [menu, setMenu] = useState(false),
-    [tab, select] = useState('All'),
-    [item, show] = useState<number | null>(null),
-    [copied, copy] = useState('')
+  const [item, show] = useState(activeProject)
+  const [copied, copy] = useState('')
   useEffect(() => {
-    const dismiss = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMenu(false)
+    function readLocation() {
+      show(activeProject())
     }
-    window.addEventListener('keydown', dismiss)
-    return () => window.removeEventListener('keydown', dismiss)
+    window.addEventListener('hashchange', readLocation)
+    return () => window.removeEventListener('hashchange', readLocation)
   }, [])
+  function open(i: number, replace = false) {
+    const hash = '#' + work[i].slug
+    if (replace) history.replaceState(history.state, '', hash)
+    else history.pushState({ project: true }, '', hash)
+    show(i)
+  }
+  function close() {
+    if (history.state?.project) history.back()
+    else {
+      history.replaceState(null, '', '#projects')
+      show(-1)
+      document.querySelector('#projects')?.scrollIntoView()
+    }
+  }
   const copyMail = async () => {
     try {
       await navigator.clipboard.writeText(mail)
       copy('Copied!')
     } catch {
-      copy('Select the email to copy it.')
+      copy('Select the address to copy it.')
     }
-    window.setTimeout(() => copy(''), 2600)
+    window.setTimeout(() => copy(''), 2200)
   }
   return (
     <div id="home">
@@ -129,186 +97,96 @@ function App() {
         Skip to content
       </a>
       <header>
-        <div
-          className="wrap nav"
-          onClick={(e) => {
-            if ((e.target as Element).closest('a')) setMenu(false)
-          }}
-        >
+        <div className="wrap nav">
           <Brand />
-          <nav
-            aria-label="Main"
-            className={menu ? 'opened' : ''}
-            id="navigation"
-          >
+          <nav aria-label="Main">
             <a href="#projects">Projects</a>
-            <a href="#about">About</a>
             <a href="#experience">Experience</a>
-            <a href={gh} target="_blank" rel="noreferrer">
-              GitHub <ArrowUpRight size={15} />
-            </a>
+            <a href="#about">About</a>
           </nav>
-          <div className="navend">
-            <a className="contactLink" href="#contact">
-              Get in touch <ArrowUpRight size={17} />
-            </a>
-            <button
-              className="hamburger"
-              aria-label={menu ? 'Close menu' : 'Open menu'}
-              aria-controls="navigation"
-              aria-expanded={menu}
-              onClick={() => setMenu(!menu)}
-            >
-              {menu ? <X /> : <Menu />}
-            </button>
-          </div>
         </div>
       </header>
-      <main id="content" onClick={() => setMenu(false)}>
+      <main id="content" className="wrap">
         <section className="hero">
-          <div className="wrap split">
-            <div className="hello">
-              <Clock />
-              <h1>
-                Thanh <em>Ho.</em>
-              </h1>
-              <p>
-                I study applied math at <strong>Columbia</strong> and write code
-                to answer my own questions. A surprising number of them involve
-                food.
-              </p>
-              <div className="actions">
-                <a className="primary" href="#projects">
-                  See my projects <ArrowDown size={17} />
-                </a>
-                <a className="resume" href={resume} download="Thanh-Ho.pdf">
-                  Résumé <Download size={17} />
-                </a>
-              </div>
+          <div className="hello">
+            <h1>
+              Thanh <em>Ho.</em>
+            </h1>
+            <p>
+              I study applied math at <strong>Columbia</strong> and write code
+              to answer my own questions. A surprising number of them involve
+              food.
+            </p>
+            <div className="contact">
+              <a href={'mailto:' + mail}>
+                <Mail size={17} />
+                {mail}
+              </a>
+              <a href={gh} target="_blank" rel="noreferrer">
+                <Github size={17} />
+                GitHub
+                <ArrowUpRight size={14} />
+              </a>
             </div>
-            <div className="art">
-              <NumberArt />
-              <div className="drag">
-                <Move size={13} /> Drag to rotate
-              </div>
-            </div>
+          </div>
+          <NumberArt />
+        </section>
+        <section id="projects">
+          <h2>Projects</h2>
+          <div className="list">
+            {work.map((p, i) => (
+              <Card key={p.slug} id={i} open={() => open(i)} />
+            ))}
           </div>
         </section>
-        <section className="wrap projects" id="projects">
-          <div className="sectiontop">
-            <h2>
-              Selected <em>work</em>
-              <sup>04</sup>
-            </h2>
-            <div className="filters" role="group" aria-label="Filter projects">
-              {['All', 'Apps', 'Analysis'].map((t) => (
-                <button
-                  key={t}
-                  aria-pressed={t === tab}
-                  onClick={() => select(t)}
-                >
-                  {t}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="cards">
-            {work.map(
-              (p, i) =>
-                (tab === 'All' || tab === p.group) && (
-                  <Card key={i} id={i} open={() => show(i)} />
-                ),
-            )}
-          </div>
-        </section>
-        <section id="about">
-          <div className="wrap aboutcols">
-            <div>
-              <div className="label">
-                <MapPin size={15} /> South Florida &nbsp;→&nbsp; New York
-              </div>
-              <h2>
-                A bit <em>about me</em>
-              </h2>
-              <p>
-                I’m Thanh, a sophomore at Columbia Engineering studying applied
-                mathematics with minors in computer science and operations
-                research.
-              </p>
-              <p>
-                I grew up in South Florida and speak English and Vietnamese.
-                I’ve taught Python in both, which is a very good way to find out
-                whether you actually understand a loop.
-              </p>
-              <p>
-                I like poker, finding good food around campus and asking “what
-                if?” long after everyone else has put the spreadsheet away.
-              </p>
-            </div>
-            <div className="semester">
-              <h3>How I build around classes</h3>
-              {chapters.map(([n, t, x]) => (
-                <div className="chapter" key={n}>
-                  <span>{n}</span>
-                  <div>
-                    <h4>{t}</h4>
-                    <p>{x}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-        <section className="wrap exp" id="experience">
-          <h2>
-            Experience <em>&amp; leadership</em>
-          </h2>
-          {roles.map(([t, r, d, x]) => (
-            <div className="role" key={t}>
+        <section id="experience">
+          <h2>Experience</h2>
+          {roles.map(([org, title, date, description]) => (
+            <div className="role" key={org}>
               <div>
-                <h3>{t}</h3>
-                <time>{d}</time>
+                <h3>{org}</h3>
+                <span>{title}</span>
               </div>
-              <div>
-                <h4>{r}</h4>
-                <p>{x}</p>
-              </div>
+              <time>{date}</time>
+              <p>{description}</p>
             </div>
           ))}
         </section>
+        <section id="about">
+          <h2>About me</h2>
+          <div className="about">
+            <p>
+              I grew up in South Florida and now study applied math at Columbia
+              Engineering, class of 2029. My minors are computer science and
+              operations research.
+            </p>
+            <p>
+              At the start of each semester, I pick a few things to build. I
+              work on them between problem sets, then test and publish them
+              after finals. That’s why my GitHub gets busy in December.
+            </p>
+            <p>
+              I speak English and Vietnamese, play a little poker, and will
+              gladly take bánh mì recommendations in New York.
+            </p>
+          </div>
+        </section>
       </main>
-      <footer id="contact">
-        <div className="wrap">
-          <h2>
-            Say <em>hello.</em>
-          </h2>
-          <p>Especially if you know a good bánh mì spot in New York.</p>
-          <div className="reach">
-            <a href={'mailto:' + mail}>
-              {mail}
-              <ArrowUpRight size={19} />
-            </a>
-            <button onClick={copyMail} aria-label="Copy email address">
-              {copied === 'Copied!' ? <Check size={16} /> : <Copy size={16} />}
-            </button>
-            <span role="status">{copied}</span>
-          </div>
-          <div className="bottom">
-            <span>© Thanh Ho · 2026</span>
-            <a href={gh} target="_blank" rel="noreferrer">
-              <Github size={16} /> GitHub
-            </a>
-            <a href="#home">
-              Back to top <ArrowUp size={15} />
-            </a>
-          </div>
-        </div>
+      <footer className="wrap" id="contact">
+        <a href={'mailto:' + mail}>{mail}</a>
+        <button onClick={copyMail} aria-label="Copy email address">
+          {copied === 'Copied!' ? <Check size={15} /> : <Copy size={15} />}
+        </button>
+        <span role="status">{copied}</span>
+        <a href="#home">
+          Back to top <ArrowUp size={15} />
+        </a>
       </footer>
-      {item !== null && (
+      {item >= 0 && (
         <Project
           id={item}
-          close={() => show(null)}
-          next={() => show((item + 1) % work.length)}
+          close={close}
+          next={() => open((item + 1) % work.length, true)}
         />
       )}
     </div>

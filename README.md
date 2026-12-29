@@ -4,14 +4,14 @@ I study applied math at Columbia. This is where I keep the things I work on betw
 
 [My portfolio](https://thanhngnho.github.io/)
 
-Drag the knot on the homepage to turn it, or use the arrow keys. The little arrows below it switch shapes.
+Drag the knot on the homepage to turn it, or use the arrow keys. Use the arrows below it to switch shapes.
 
 ## What’s in here
 
 - **SwipeWise** runs a short version of my meal swipe simulation for one week.
 - **QuantLab** lets you compare a moving average strategy with buying and holding five different stocks, one at a time.
 - **What Can I Cook?** has four recipes to try with whatever’s in the fridge.
-- **Adobe** shows how one assumption changes my class valuation. I included the original Excel exhibit so you can check the numbers.
+- **Adobe** shows how one assumption changes my class valuation. The [two-page excerpt](./Adobe-valuation.pdf) includes sections of my report and the original Excel exhibits.
 
 ## Running it
 
@@ -22,9 +22,9 @@ npm ci
 npm run dev
 ```
 
-Vite opens `portfolio.html`. The main page is in `main.tsx`, the demos are in `Projects.tsx`, and the shapes are in `NumberArt.tsx`. I drew the project covers with CSS and SVG.
+Vite opens `portfolio.html`. The main page is in `main.tsx`, the demos are in `Projects.tsx`, and the shapes are in `NumberArt.tsx`. I drew the small project illustrations with CSS and SVG.
 
-Run `npm run build` after editing. It checks the TypeScript and bundles the site, résumé and exhibit into a single `index.html`. Commit that file with the source. GitHub Pages serves the root of the main branch.
+Run `npm run build` after editing. It checks the TypeScript and bundles the site and report excerpts into a single `index.html`. Commit that file with the source. GitHub Pages serves the root of the main branch.
 
 ## Data and credits
 

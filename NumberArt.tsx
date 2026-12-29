@@ -199,13 +199,10 @@ export function NumberArt() {
   return (
     <figure className="figure">
       <div className="plot">
-        <span className="cross ca">+</span>
-        <span className="cross cb">+</span>
-        <span className="cross cc">+</span>
-        <span className="cross cd">+</span>
         <canvas
           ref={ref}
           role="img"
+          title="Drag to rotate"
           tabIndex={0}
           aria-label={
             names[k] +
@@ -225,9 +222,7 @@ export function NumberArt() {
         <button aria-label="Previous shape" onClick={() => set((k + 2) % 3)}>
           <ArrowLeft />
         </button>
-        <span aria-live="polite">
-          Fig. 0{k + 1} <i>/</i> {names[k]}
-        </span>
+        <span aria-live="polite">{names[k]}</span>
         <button aria-label="Next shape" onClick={() => set((k + 1) % 3)}>
           <ArrowRight />
         </button>
