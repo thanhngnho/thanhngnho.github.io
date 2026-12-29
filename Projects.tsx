@@ -22,12 +22,14 @@ function ReportLink() {
   return (
     <a
       className="report"
-      href={offline ? reportFile : './' + name}
+      href={offline ? reportFile : './' + name + '?v=full'}
+      aria-label="Read my full Adobe report (PDF, 8 pages)"
       download={offline ? name : undefined}
       target={offline ? undefined : '_blank'}
       rel="noreferrer"
     >
-      Report PDF {offline ? <Download size={14} /> : <ArrowUpRight size={15} />}
+      Full report{' '}
+      {offline ? <Download size={14} /> : <ArrowUpRight size={15} />}
     </a>
   )
 }
@@ -417,7 +419,8 @@ export const work = [
     name: 'Adobe valuation',
     slug: 'adobe',
     tags: 'Excel · Financial modeling',
-    intro: 'How the exit multiple changed my valuation by $89 per share.',
+    intro:
+      'Changing one assumption in my model moved Adobe’s value by $89 a share.',
     icon: Sheet,
     detail: Adobe,
   },
@@ -425,7 +428,8 @@ export const work = [
     name: 'What Can I Cook?',
     slug: 'what-can-i-cook',
     tags: 'React · FastAPI · SQLite',
-    intro: 'Find recipes with what’s left in your dorm fridge.',
+    intro:
+      'Tell me what’s left in your dorm fridge and I’ll find you a recipe.',
     url: 'https://what-can-i-cook-29rx.onrender.com/',
     repo: 'what-can-i-cook',
     icon: Utensils,

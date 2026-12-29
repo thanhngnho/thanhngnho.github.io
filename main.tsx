@@ -15,22 +15,16 @@ const roles = [
     'I used SQL to organize experimental data for a team studying cancer and stem cell signaling.',
   ],
   [
-    'Broward County Public Schools',
-    'Software Engineering Intern',
-    'Jun – Aug 2024',
-    'I built login and session management for a school bus tracker used by over 400 students.',
-  ],
-  [
-    'Kappa Phi Lambda',
-    'Webmistress',
-    'May 2026 – Present',
-    'I maintain our chapter website and the private resource page for members.',
-  ],
-  [
     'Code2Change',
     'Co-founder & Python Instructor',
     'Jul 2025',
     'Three teammates and I taught Python in English and Vietnamese to 20 students in Ho Chi Minh City.',
+  ],
+  [
+    'Broward County Public Schools',
+    'Software Engineering Intern',
+    'Jun – Aug 2024',
+    'I built login and session management for a school bus tracker used by over 400 students.',
   ],
 ]
 
@@ -110,12 +104,24 @@ function App() {
         <section className="hero">
           <div className="hello">
             <h1>
-              Thanh <em>Ho.</em>
+              Thanh{' '}
+              <span className="surname">
+                Ho
+                <svg aria-hidden="true" viewBox="0 0 140 15" fill="none">
+                  <path
+                    d="M3 11 Q61 0 136 6 C113 6 76 7 41 11"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="3.5"
+                  />
+                </svg>
+              </span>
             </h1>
             <p>
-              I study applied math at <strong>Columbia</strong> and write code
-              to answer my own questions. A surprising number of them involve
-              food.
+              I study applied math at <strong>Columbia</strong>. My projects
+              usually start with a question from class or a very real problem
+              with my meal plan.
             </p>
             <div className="contact">
               <a href={'mailto:' + mail}>
@@ -153,23 +159,38 @@ function App() {
           ))}
         </section>
         <section id="about">
-          <h2>About me</h2>
           <div className="about">
+            <h2>About me</h2>
             <p>
-              I grew up in South Florida and now study applied math at Columbia
-              Engineering, class of 2029. My minors are computer science and
-              operations research.
+              I moved from Vietnam to South Florida when I was ten. Now I’m in
+              New York, studying applied math at Columbia Engineering (Class of
+              2029) with minors in computer science and operations research.
             </p>
             <p>
-              At the start of each semester, I pick a few things to build. I
+              I start each semester with a list of things I want to build. I
               work on them between problem sets, then test and publish them
               after finals. That’s why my GitHub gets busy in December.
             </p>
             <p>
-              I speak English and Vietnamese, play a little poker, and will
-              gladly take bánh mì recommendations in New York.
+              I like getting people together. Lately that’s meant ice skating in
+              Central Park and a pajama potluck with my Kappas. I’m also
+              learning poker and always looking for a good bánh mì in New York.
             </p>
           </div>
+          <section id="campus" aria-labelledby="campus-title">
+            <h2 id="campus-title">On campus</h2>
+            <ul>
+              <li>
+                Columbia Kappas <span>· Kappa Phi Lambda</span>
+                <p>
+                  Webmistress, Recruitment Chair, Sisterhood Chair, Cultural
+                  Chair and Social Media Chair
+                </p>
+              </li>
+              <li>Columbia Poker Club</li>
+              <li>Undergraduate Society of Women Engineers</li>
+            </ul>
+          </section>
         </section>
       </main>
       <footer className="wrap" id="contact">

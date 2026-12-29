@@ -2,6 +2,19 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, RotateCcw } from 'lucide-react'
 
 const names = ['Trefoil knot', 'Ripple torus', 'Figure eight']
+const samples = [
+  [315, 51],
+  [250, 66],
+  [252, 50],
+]
+const notes = [
+  ['Why the knot?', 'I wondered if I could tie one with numbers.'],
+  [
+    'Count the ripples.',
+    'One trip around this ring takes you over five waves.',
+  ],
+  ['Look closely.', 'Turn the eight on its side. The two strands never touch.'],
+]
 type V = [number, number, number]
 const { sin, cos, PI, hypot } = Math
 const unit = ([x, y, z]: V): V => {
@@ -37,8 +50,7 @@ function rotate([x, y, z]: V, a: number, b: number, c: number): V {
 // Sample a ring of digits around each point on a 3D curve.
 function shape(k: number) {
   const points: { p: V; n: V; d: number }[] = []
-  const N = [315, 250, 252][k],
-    M = [51, 66, 50][k]
+  const [N, M] = samples[k]
   let seed = 2029
   for (let i = 0; i < N; i++) {
     const t = (2 * PI * i) / N,
@@ -196,6 +208,7 @@ export function NumberArt() {
     [reset, resetTo] = useState(0),
     ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => render(ref.current!, k), [k, reset])
+  const digits = (samples[k][0] * samples[k][1]).toLocaleString('en-US')
   return (
     <figure className="figure">
       <div className="plot">
@@ -222,11 +235,17 @@ export function NumberArt() {
         <button aria-label="Previous shape" onClick={() => set((k + 2) % 3)}>
           <ArrowLeft />
         </button>
-        <span aria-live="polite">{names[k]}</span>
+        <span aria-live="polite">
+          {names[k]} <span className="rotate-hint">Drag to rotate</span>
+        </span>
         <button aria-label="Next shape" onClick={() => set((k + 1) % 3)}>
           <ArrowRight />
         </button>
       </figcaption>
+      <p className="art-note" aria-live="polite">
+        <strong>{notes[k][0]}</strong> {notes[k][1]}
+        {k === 0 && <> {digits} digits later, I did.</>}
+      </p>
     </figure>
   )
 }

@@ -8,12 +8,11 @@
     "build": "tsc --noEmit && node build.mjs"
   },
   "dependencies": {
-    "react": "19.2.3",
-    "react-dom": "19.2.3",
-    "@fontsource-variable/dm-sans": "^5.2.0",
-    "@fontsource-variable/newsreader": "^5.2.0",
+    "@fontsource-variable/hanken-grotesk": "^6.0.1",
     "@fontsource/ibm-plex-mono": "^5.2.0",
-    "lucide-react": "0.468.0"
+    "lucide-react": "0.468.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
   },
   "devDependencies": {
     "@types/react": "^19",
